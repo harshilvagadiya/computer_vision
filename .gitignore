@@ -1,0 +1,12 @@
+# Python & Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+
+# Generated practice outputs
+output.mp4
+output_video.mp4
+output_image.png
+encoded_sample.mp4
+roi.json
