@@ -8,6 +8,7 @@ Beginner-friendly OpenCV practice scripts, notes, and sample media.
   - **Drawing & video**: `cv2.line()`, `cv2.rectangle()`, `cv2.circle()`, `cv2.putText()`, `cv2.VideoCapture()`, `cv2.VideoWriter()`, and releasing resources
   - **Normalized Coordinates & ROI**: converting `0.0–1.0` coordinates to pixels across resolutions, interactive `cv2.selectROI()` saved to `roi.json`, and pixel intensity normalization (`img / 255.0` vs `cv2.normalize()`)
   - **Encoding & decoding**: `cv2.imencode()` / `cv2.imdecode()`, FourCC codecs, and CPU vs hardware encoding
+- `project_1.ipynb` — ROI extraction on `imagenet-mini` + beginner CPU vs GPU (`CuPy`) comparison
 - `main.py` — Standalone OpenCV Python practice script
 - `images/` — Sample image and video assets used by the notebook and script
 

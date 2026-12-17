@@ -10,3 +10,7 @@ output_video.mp4
 output_image.png
 encoded_sample.mp4
 roi.json
+
+# Large local datasets & archives
+imagenet-mini/
+*.zip
