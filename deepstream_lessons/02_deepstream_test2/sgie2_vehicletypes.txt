@@ -1,0 +1,29 @@
+# Lesson 02: SGIE2 — Vehicle Type Classifier (Secondary GIE)
+# Aa model PGIE e shodelu `car` (class_id=0) box cut karine enu TYPE (Sedan/SUV/Truck/Van...) olkhe 6.
+[property]
+gpu-id=0
+net-scale-factor=1
+onnx-file=/opt/nvidia/deepstream/deepstream/samples/models/Secondary_VehicleTypes/resnet18_vehicletypenet_pruned.onnx
+model-engine-file=/workspace/deepstream_lab/sgie2_vehicletypes_b16_fp16.engine
+labelfile-path=/opt/nvidia/deepstream/deepstream/samples/models/Secondary_VehicleTypes/labels.txt
+int8-calib-file=/opt/nvidia/deepstream/deepstream/samples/models/Secondary_VehicleTypes/cal_trt.bin
+batch-size=16
+# 2 = FP16
+network-mode=2
+# 64px thi nani gaadi ignore karo
+input-object-min-width=64
+input-object-min-height=64
+# 2 = Secondary (cropped object only)
+process-mode=2
+# 1 = BGR
+model-color-format=1
+# Unique ID = 3 (PGIE=1, SGIE1=2, SGIE2=3)
+gie-unique-id=3
+# PGIE #1 na objects par j chale
+operate-on-gie-id=1
+# Khali car (class_id=0) par j chale
+operate-on-class-ids=0
+# Classification model
+is-classifier=1
+classifier-async-mode=1
+classifier-threshold=0.51

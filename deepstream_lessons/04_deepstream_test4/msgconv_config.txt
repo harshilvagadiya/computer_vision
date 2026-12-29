@@ -1,0 +1,28 @@
+# Lesson 04: Cloud Event Metadata Config (`nvmsgconv`)
+# Aa file ma camera/place/analytics ni static info aave 6 je darek JSON cloud message ma jodai jay 6.
+
+[sensor0]
+enable=1
+type=Camera
+id=CAM_GATE_01
+location=23.0225;72.5714;10.0
+description="Main Road Traffic Camera (Demo)"
+coordinate=0.0;0.0;0.0
+
+[place0]
+enable=1
+id=1
+type=road
+name=AHM_DEMO_JUNCTION
+location=23.0225;72.5714;10.0
+coordinate=0.0;0.0;0.0
+place-sub-field1=lane1
+place-sub-field2=westbound
+place-sub-field3=demo
+
+[analytics0]
+enable=1
+id=DS92_TRAFFIC_DETECTOR
+description="DeepStream 9.2 TrafficCamNet 4-Class Detector"
+source=DeepStream
+version=9.2

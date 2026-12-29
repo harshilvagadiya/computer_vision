@@ -1,0 +1,44 @@
+# Lesson 06: `nvdsanalytics` config scaled for 1280x720 (`sample_720p.mp4`)
+# Ahi apde 3 smart rules set kariye 6 (bina model retrain karya!):
+#   1) ROI zone (`RoadZone`): road upar na objects count kare 6
+#   2) Line Crossing (`TrafficLine`): gaadi line cross kare to cumulative count +1!
+#   3) Overcrowding (`CrowdAlert`): 4 thi vadhare objects zone ma hoy to alert!
+
+[property]
+enable=1
+config-width=1280
+config-height=720
+# 2 = lines + ROI polygon + live counts badhu video par draw karo
+osd-mode=2
+display-font-size=14
+
+[roi-filtering-stream-0]
+enable=1
+# Polygon vertices: x1;y1;x2;y2;x3;y3;x4;y4 (road no center region)
+roi-RoadZone=260;320;1050;320;1200;700;120;700
+inverse-roi=0
+# -1 = badha classes count karo
+class-id=-1
+
+[overcrowding-stream-0]
+enable=1
+roi-CrowdAlert=260;320;1050;320;1200;700;120;700
+# 5 thi vadhare objects ek sathe -> overcrowding TRUE!
+object-threshold=5
+class-id=-1
+
+[line-crossing-stream-0]
+enable=1
+# 8 ints: direction vector (x1;y1;x2;y2) + crossing line (x1;y1;x2;y2)
+line-crossing-TrafficLine=640;560;640;360;220;470;1120;470
+# 0 = khali cars/vehicles mate crossing count!
+class-id=0
+# 1 = extended line crossing
+extended=1
+mode=loose
+
+[direction-detection-stream-0]
+enable=1
+direction-Forward=640;600;640;380
+class-id=0
+mode=loose
