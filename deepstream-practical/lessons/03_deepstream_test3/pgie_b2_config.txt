@@ -1,0 +1,28 @@
+# Lesson 03: PGIE config for 2 simultaneous streams (batch-size=2)
+# GTX 1650 (4 GB VRAM) par 2 streams smooth chale 6!
+[property]
+gpu-id=0
+net-scale-factor=0.00392156862745098
+onnx-file=/opt/nvidia/deepstream/deepstream/samples/models/Primary_Detector/resnet18_trafficcamnet_pruned.onnx
+# b2 engine alag cache thay 6 (batch-size=1 ane batch-size=2 na engine alag hoy 6!)
+model-engine-file=/workspace/deepstream-practical/lab/resnet18_trafficcamnet_b2_fp16.engine
+labelfile-path=/opt/nvidia/deepstream/deepstream/samples/models/Primary_Detector/labels.txt
+int8-calib-file=/opt/nvidia/deepstream/deepstream/samples/models/Primary_Detector/cal_trt.bin
+# 2 cameras -> 1 batch ma 2 frames ek sathe GPU par!
+batch-size=2
+# 1 = Primary detector
+process-mode=1
+# 0 = RGB
+model-color-format=0
+# 2 = FP16
+network-mode=2
+num-detected-classes=4
+interval=0
+gie-unique-id=1
+cluster-mode=2
+
+[class-attrs-all]
+# Thodu clean output mate 0.3 rakhyu 6
+pre-cluster-threshold=0.3
+topk=20
+nms-iou-threshold=0.5

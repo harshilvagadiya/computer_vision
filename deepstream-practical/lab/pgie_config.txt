@@ -1,0 +1,27 @@
+# Primary Object Detector (PGIE) config for NVIDIA DeepStream 9.2
+# Model: ResNet18 TrafficCamNet (4 classes: Vehicle, TwoWheeler, Person, Roadsign)
+# Verified against: third_party/DeepStream/src/apps/sample_apps/deepstream-test1/dstest1_pgie_config.txt
+
+[property]
+gpu-id=0
+net-scale-factor=0.00392156862745098
+onnx-file=/opt/nvidia/deepstream/deepstream/samples/models/Primary_Detector/resnet18_trafficcamnet_pruned.onnx
+# Saved in /workspace so the TensorRT engine persists across `--rm` container runs.
+# First run builds this file for your GTX 1650 (sm_75) (~1-3 min).
+model-engine-file=/workspace/deepstream-practical/lab/resnet18_trafficcamnet_b1_fp16.engine
+labelfile-path=/opt/nvidia/deepstream/deepstream/samples/models/Primary_Detector/labels.txt
+int8-calib-file=/opt/nvidia/deepstream/deepstream/samples/models/Primary_Detector/cal_trt.bin
+batch-size=1
+process-mode=1
+model-color-format=0
+# 0=FP32, 1=INT8, 2=FP16 (GTX 1650 Turing sm_75 supports FP16)
+network-mode=2
+num-detected-classes=4
+interval=0
+gie-unique-id=1
+cluster-mode=2
+
+[class-attrs-all]
+pre-cluster-threshold=0.2
+topk=20
+nms-iou-threshold=0.5

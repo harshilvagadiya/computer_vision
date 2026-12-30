@@ -1,0 +1,6 @@
+# Base OpenCV notebook environment. Optional GPU/framework packages are separate.
+jupyterlab
+ipykernel
+opencv-python
+numpy
+matplotlib

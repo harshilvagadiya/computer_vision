@@ -1,0 +1,6 @@
+# Host-side notebook and result inspection dependencies, not the DeepStream SDK.
+jupyterlab
+ipykernel
+opencv-python
+numpy
+matplotlib
