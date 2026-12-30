@@ -61,10 +61,22 @@ pull is performed by `--dry-run`.
 | 06 | [ROI, line crossing and analytics](notebooks/06_nvdsanalytics.ipynb) | [Lesson code](lessons/06_nvdsanalytics/) |
 | 07 | [Python Service Maker and OpenCV](notebooks/07_pyservicemaker_opencv.ipynb) | [Lesson code](lessons/07_pyservicemaker_opencv/) |
 | 08 | [Runtime source add/delete](notebooks/08_runtime_source_add_delete.ipynb) | [Lesson code](lessons/08_runtime_source_add_delete/) |
-| 09 | [Custom tile layout](notebooks/09_custom_tile_config.ipynb) | [Lesson code](lessons/09_custom_tile_config/) |
-| 10 | [Optical flow and direction](notebooks/10_anomaly_optical_flow.ipynb) | [Lesson code](lessons/10_anomaly_optical_flow/) |
-| 11 | [Python Service Maker Flow API](notebooks/11_pyservicemaker_flow_api.ipynb) | [Lesson code](lessons/11_pyservicemaker_flow_api/) |
+| 09 | [Custom tile layout](notebooks/09_deepstream-custom-tile-config.ipynb) | [Lesson code](lessons/09_deepstream-custom-tile-config/) |
+| 10 | [Optical flow and direction](notebooks/10_anomaly.ipynb) | [Lesson code](lessons/10_anomaly/) |
+| 11 | [Python Service Maker Flow API](notebooks/11_pyservicemaker_sample_apps.ipynb) | [Lesson code](lessons/11_pyservicemaker_sample_apps/) |
 | 12 | [Custom multi-camera tracker](notebooks/12_custom_multisource_tracker.ipynb) | [Lesson code](lessons/12_custom_multisource_tracker/) |
+
+### Higher-GPU Reference Apps (`13–19`, run on 8–40 GB+ GPU machine)
+
+| Order | Notebook / topic | Upstream reference app | Recommended VRAM |
+|---|---|---|---|
+| 13 | [MaskTracker (SAM2 segmentation + tracking)](notebooks/13_deepstream-masktracker.ipynb) | `deepstream-masktracker` | 16–24 GB+ |
+| 14 | [3D Body Pose (KAMA, 34 keypoints)](notebooks/14_deepstream-bodypose-3d.ipynb) | `deepstream-bodypose-3d` | 12–16 GB+ |
+| 15 | [Single-View 3D Tracking (SV3DT)](notebooks/15_deepstream-tracker-3d.ipynb) | `deepstream-tracker-3d` | 12–16 GB+ |
+| 16 | [Multi-View 3D Tracking + Fused BEV (MV3DT)](notebooks/16_deepstream-tracker-3d-multi-view.ipynb) | `deepstream-tracker-3d-multi-view` | 16–24 GB+ |
+| 17 | [Parallel Multi-Model Inference (`nvdsmetamux`)](notebooks/17_deepstream_parallel_inference_app.ipynb) | `deepstream_parallel_inference_app` | 16–24 GB+ |
+| 18 | [IPC Zero-Copy Sharing + Super-Resolution](notebooks/18_deepstream-ipc-test-sr.ipynb) | `deepstream-ipc-test-sr` | 8–16 GB+ |
+| 19 | [vLLM Video-Language Model (`Cosmos-Reason2-8B`)](notebooks/19_deepstream-vllm-plugin.ipynb) | `deepstream-vllm-plugin` | **40 GB+** |
 
 ## Where are the results?
 

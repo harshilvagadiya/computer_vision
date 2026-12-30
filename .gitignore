@@ -37,10 +37,14 @@ deepstream-practical/lessons/08_runtime_source_add_delete/dstest_sgie*.txt
 deepstream-practical/lessons/08_runtime_source_add_delete/dstest_tracker_config.txt
 deepstream-practical/lessons/08_runtime_source_add_delete/tracker_config.yml
 deepstream-practical/lessons/08_runtime_source_add_delete/*.mkv
-deepstream-practical/lessons/09_custom_tile_config/custom_tile_app
-deepstream-practical/lessons/10_anomaly_optical_flow/plugins/
+deepstream-practical/lessons/09_deepstream-custom-tile-config/custom_tile_app
+deepstream-practical/lessons/10_anomaly/plugins/
 deepstream-practical/lessons/12_custom_multisource_tracker/lesson12_multisource
 deepstream-practical/lessons/12_custom_multisource_tracker/videos/
+deepstream-practical/lessons/1[3-9]_*/models/
+deepstream-practical/lessons/1[3-9]_*/track_results/
+deepstream-practical/lessons/1[3-9]_*/track_dump_*.txt
+deepstream-practical/lessons/1[3-9]_*/bodypose_3dbp.json
 
 # Workspace organization
 /.cache/

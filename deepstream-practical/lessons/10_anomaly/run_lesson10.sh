@@ -2,7 +2,7 @@
 set -euo pipefail
 
 MODE="${1:-all}"
-DIR="/workspace/deepstream-practical/lessons/10_anomaly_optical_flow"
+DIR="/workspace/deepstream-practical/lessons/10_anomaly"
 PLUGIN_SRC="/workspace/third_party/DeepStream/src/apps/reference_apps/anomaly/plugins/gst-dsdirection"
 PLUGIN_OUT="$DIR/plugins"
 PGIE_CFG="/workspace/deepstream-practical/lab/pgie_config.txt"

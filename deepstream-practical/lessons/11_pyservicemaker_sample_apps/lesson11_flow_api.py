@@ -9,7 +9,7 @@ from pathlib import Path
 
 from pyservicemaker import BatchMetadataOperator, Flow, Pipeline, Probe, osd
 
-OUT_DIR = Path("/workspace/deepstream-practical/lessons/11_pyservicemaker_flow_api")
+OUT_DIR = Path("/workspace/deepstream-practical/lessons/11_pyservicemaker_sample_apps")
 PGIE_CFG = "/workspace/deepstream-practical/lab/pgie_config.txt"
 ANALYTICS_CFG = "/workspace/deepstream-practical/lessons/06_nvdsanalytics/config_analytics_720p.txt"
 TRACKER_LIB = "/opt/nvidia/deepstream/deepstream/lib/libnvds_nvmultiobjecttracker.so"

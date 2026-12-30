@@ -2,7 +2,7 @@
 set -euo pipefail
 
 MODE="${1:-all}"
-DIR="/workspace/deepstream-practical/lessons/09_custom_tile_config"
+DIR="/workspace/deepstream-practical/lessons/09_deepstream-custom-tile-config"
 SRC_DIR="/workspace/third_party/DeepStream/src/apps/reference_apps/deepstream-custom-tile-config"
 BIN="$DIR/custom_tile_app"
 V1="file:///opt/nvidia/deepstream/deepstream/samples/streams/sample_720p.mp4"

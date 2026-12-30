@@ -11,8 +11,8 @@ IMAGE = "ghcr.io/nvidia/deepstream:9.2-triton-multiarch"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target", choices=["verify", "detect", "gst", "custom", *[f"{n:02}" for n in range(1, 13)]])
-    parser.add_argument("argument", nargs="?", help="Lesson mode: all/build/run; custom: video path relative to OpenCV")
+    parser.add_argument("target", choices=["verify", "detect", "gst", "custom", *[f"{n:02}" for n in range(1, 20)]])
+    parser.add_argument("argument", nargs="?", help="Lesson mode: all/build/run (or check/setup/build/run for 13-19); custom: video path relative to OpenCV")
     parser.add_argument("--dry-run", action="store_true", help="Print command without starting Docker")
     args = parser.parse_args()
     if args.target.isdigit():
@@ -22,12 +22,17 @@ def main():
             if args.argument is not None:
                 parser.error("This Python/config lesson runs directly; omit the mode argument.")
             extra = []
+        elif args.target in {f"{n:02}" for n in range(13, 20)}:
+            mode = args.argument or "check"
+            if mode not in {"check", "setup", "build", "run"}:
+                parser.error("Higher-GPU lesson mode must be check, setup, build, or run.")
+            extra = [mode]
         else:
             mode = args.argument or "all"
             if mode not in {"all", "build", "run"}:
                 parser.error("Lesson mode must be all, build, or run.")
             extra = [mode]
-        if args.target in {"08", "09", "10"} and not (WORKSPACE / "third_party" / "DeepStream" / "src").is_dir():
+        if args.target in {"08", "09", "10", *[f"{n:02}" for n in range(13, 20)]} and not (WORKSPACE / "third_party" / "DeepStream" / "src").is_dir():
             parser.error("This lesson needs the OpenCV/third_party/DeepStream source checkout. See setup/INSTALLATION.md.")
     else:
         script = PROJECT / "lab" / "run_deepstream.sh"
