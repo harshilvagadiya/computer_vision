@@ -5,7 +5,8 @@ Setup kya chhe, code kya chhe ane output kya male ? badhu aa project ma chhe.
 
 ## Start in this order
 
-1. [Installation and environment setup](setup/INSTALLATION.md) ? Windows, Docker, GPU, Python kernel, image and verification.
+1. **[Run the installation notebook](notebooks/00_installation.ipynb)** to install Python packages, pull the Docker image and verify GPU/plugins. System prerequisites are explained inside.
+   [Installation and environment setup](setup/INSTALLATION.md) ? Windows, Docker, GPU, Python kernel, image and verification.
 2. [00: Detection lab](notebooks/00_detection_lab.ipynb) ? verify the runtime, run inference and inspect results.
 3. Follow the numbered notebooks below. Read the code, run the pipeline, then inspect its results.
 

@@ -1,5 +1,7 @@
 # Installation — pehla aa steps karo
 
+**Notebook setup:** open [00_installation.ipynb](../notebooks/00_installation.ipynb) and use Run All after preparing the Windows prerequisites below. It installs packages into the selected kernel, pulls the configured image and checks the runtime.
+
 This guide organizes the existing Windows + Docker workflow. The project uses
 `ghcr.io/nvidia/deepstream:9.2-triton-multiarch`; its C builds target CUDA 13.2.
 Keep the existing version combination together. This is the project's configured
