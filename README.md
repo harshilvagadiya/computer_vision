@@ -31,6 +31,7 @@ OpenCV/
 |---|---|---|
 | OpenCV playground | Images, drawing, video, ROI, thresholds, contours, segmentation | [Notebook](notebooks/opencv/playground.ipynb) |
 | ROI extraction | ImageNet-mini sampling, crops, CPU vs GPU | [Project guide](projects/roi-extraction/README.md) |
+| CCTV person activity | Native DeepStream PeopleNet, NvDCF, BodyPose3DNet and activity analysis | [Notebook](projects/cctv-person-activity/cctv_person_activity.ipynb) |
 | Tensor fundamentals | PyTorch and TensorFlow tensors, devices, gradients, simple training | [Notebook](notebooks/deep-learning/pytorch_tensorflow_basics.ipynb) |
 | DeepStream | GPU video detection, tracking, multi-stream analytics | [Project guide](deepstream-practical/README.md) |
 
