@@ -1,22 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Model download/build and execution happen in one container; weights and engines
-# are cached in the mounted workspace. No dependency on a previous /tmp build.
-MODE="${1:?mode required}"
-BUILD=/workspace/.cache/cctv-native/bodypose
-CUDA_VER=$(nvcc --version | sed -n 's/.*release \([0-9]*\.[0-9]*\).*/\1/p')
-test -n "$CUDA_VER"
-if [[ "$MODE" == check ]]; then
+
+MODE="${1:?mode required (check|run)}"
+MODEL_DIR="/workspace/.cache/cctv-native/bodypose/models/peoplenet_v263"
+
+if [[ "$MODE" == "check" ]]; then
   nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
   gst-inspect-1.0 nvinfer >/dev/null
   gst-inspect-1.0 nvtracker >/dev/null
-  echo "DeepStream inference/tracking plugins available; CUDA $CUDA_VER"
+  echo "DeepStream ready (pure Python mode, no C++ needed)."
   exit 0
 fi
-if [[ ! -d /usr/include/eigen3/Eigen ]]; then
-  apt-get update -qq
-  apt-get install -y --no-install-recommends libeigen3-dev
+
+# Install bundled pyservicemaker wheel if not already present
+if ! python3 -c "import pyservicemaker" >/dev/null 2>&1; then
+  pip install --break-system-packages -q \
+    /opt/nvidia/deepstream/deepstream-9.2/service-maker/python/pyservicemaker*.whl pyyaml
 fi
+
+# Download PeopleNet v2.6.3 only if missing
 download() {
   local url="$1" target="$2"
   if [[ ! -s "$target" ]]; then
@@ -25,18 +27,16 @@ download() {
     mv "$target.part" "$target"
   fi
 }
-BASE=https://api.ngc.nvidia.com/v2/models/org/nvidia/team/tao
-download "$BASE/peoplenet/deployable_quantized_onnx_v2.6.3/files?redirect=true&path=resnet34_peoplenet.onnx" "$BUILD/models/peoplenet_v263/resnet34_peoplenet.onnx"
-download "$BASE/peoplenet/deployable_quantized_onnx_v2.6.3/files?redirect=true&path=labels.txt" "$BUILD/models/peoplenet_v263/labels.txt"
-download "$BASE/bodypose3dnet/deployable_performance_onnx_v1.0/files?redirect=true&path=bodypose3dnet_performance.onnx" "$BUILD/models/bodypose3dnet/bodypose3dnet_performance.onnx"
-make -C "$BUILD/sources/nvdsinfer_custom_impl_BodyPose3DNet" CUDA_VER="$CUDA_VER"
-make -C "$BUILD/sources" CUDA_VER="$CUDA_VER"
-if [[ "$MODE" == setup ]]; then exit 0; fi
-[[ "$MODE" == run ]] || { echo "Unknown mode: $MODE"; exit 2; }
+BASE="https://api.ngc.nvidia.com/v2/models/org/nvidia/team/tao/peoplenet/deployable_quantized_onnx_v2.6.3/files?redirect=true&path="
+download "${BASE}resnet34_peoplenet.onnx" "$MODEL_DIR/resnet34_peoplenet.onnx"
+download "${BASE}labels.txt" "$MODEL_DIR/labels.txt"
+
+[[ "$MODE" == "run" ]] || { echo "Unknown mode: $MODE"; exit 2; }
 URI="${2:?input URI required}"
-OUT="${3:?output directory required}"
-WIDTH="${4:?width required}"
-HEIGHT="${5:?height required}"
-cd "$BUILD/sources"
-./deepstream-pose-estimation-app --input "$URI" --output "$OUT/native_pose.mp4" \
-  --save-pose "$OUT/native_pose.json" --width "$WIDTH" --height "$HEIGHT" --tracker perf --fps
+OUT_CSV="${3:?output CSV path required}"
+FPS="${4:?fps required}"
+WIDTH="${5:?width required}"
+HEIGHT="${6:?height required}"
+
+python3 /workspace/projects/cctv-person-activity/track_deepstream.py \
+  "$URI" "$OUT_CSV" "$FPS" "$WIDTH" "$HEIGHT"
